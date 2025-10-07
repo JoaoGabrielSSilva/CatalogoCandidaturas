@@ -1,138 +1,73 @@
-# 📄 Aplicação para Catálogo de Candidaturas de Emprego
+# React + TypeScript + Vite
 
-Este projeto é uma aplicação web simples e prática desenvolvida com **HTML, CSS e JavaScript** que permite aos usuários registrar, visualizar e gerenciar suas candidaturas a empregos diretamente no navegador. Ideal para quem está em busca de oportunidades e deseja manter um controle organizado das vagas aplicadas.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
----
+Currently, two official plugins are available:
 
-## ✅ Funcionalidades
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-- ✅ Adicionar uma nova candidatura (empresa, cargo, data, status, etc.)
+## React Compiler
 
-- ✅ Visualizar todas as candidaturas cadastradas
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- ✅ Editar ou atualizar o status de uma candidatura (ex: "Em análise", "Entrevista marcada", "Rejeitado")
+## Expanding the ESLint configuration
 
-- ✅ Remover candidaturas indesejadas
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-- ✅ Persistência dos dados usando `localStorage` (não perde os dados ao fechar o navegador)
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-- ✅ Interface responsiva e amigável
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
----
-
-## 🚀 Tecnologias Utilizadas
-
-- **HTML5** -- Estrutura da página
-
-- **CSS3** -- Estilização e design responsivo
-
-- **JavaScript (Vanilla)** -- Lógica da aplicação e manipulação do DOM
-
-- **LocalStorage** -- Armazenamento local dos dados
-
----
-
-## 📦 Como Usar
-
-1\. Clone este repositório:
-
-   ```bash
-
-   git clone https://github/candidaturas-emprego.git
-
-   ```
-
-2\. Acesse a pasta do projeto:
-
-   ```bash
-
-   cd candidaturas-emprego
-
-   ```
-
-3\. Abra o arquivo `index.html` no seu navegador:
-
-   - Duplo clique no arquivo ou
-
-   - Use um servidor local como `Live Server` (VS Code) ou `python -m http.server`
-
-> ⚠️ Não é necessário backend nem banco de dados --- tudo roda no cliente!
-
----
-
-## 🛠️ Estrutura do Projeto
-
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
 
-candidaturas-emprego/
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-│
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-├── index.html          # Página principal
-
-├── styles.css           # Estilos da aplicação
-
-├── script.js           # Lógica de cadastro, edição e remoção
-
-└── README.md           # Este arquivo
-
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
-
----
-
-## 💡 Dados Salvos por Candidatura
-
-Cada entrada contém:
-
-- Cargo pretendido
-
-- Nome da empresa
-
-- Data da candidatura
-
-- Status (ex: Enviado, Entrevista, Contratado, Rejeitado)
-
-- Link da vaga
-
----
-
-## 🔧 Melhorias Futuras (Ideias)
-
-- [ ] Exportar candidaturas para CSV
-
-- [ ] Filtrar por status ou data
-
-- [ ] Notificações de acompanhamento
-
-- [ ] Tema escuro/claro
-
-- [ ] Suporte a anexos (currículo enviado, etc.)
-
-- [ ] Botoões para acesso rápido a sites de vagas conhecidos
-
----
-
-## 🤝 Contribuição
-
-Contribuições são bem-vindas! Sinta-se à vontade para abrir *issues* ou enviar *pull requests* para melhorias, correções ou novas funcionalidades.
-
-1\. Faça um fork do projeto
-
-2\. Crie sua branch (`git checkout -b feature/nova-funcionalidade`)
-
-3\. Commit suas mudanças (`git commit -m 'Adiciona nova funcionalidade'`)
-
-4\. Envie para o repositório (`git push origin feature/nova-funcionalidade`)
-
-5\. Abra um Pull Request
-
----
-
-## 🙌 Autor
-
-Desenvolvido por João Gabriel Souza Silva
-[GitHub](https://github.com/JoaoGabrielSSilva)
-
----
-
-💡 **Dica:** Use essa ferramenta para organizar sua busca por emprego e aumentar suas chances de sucesso! Boa sorte nas candidaturas! 🚀
