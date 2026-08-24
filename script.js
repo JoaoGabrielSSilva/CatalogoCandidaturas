@@ -14,10 +14,10 @@
   ];
 
   const VAULT_FIELDS = [
-    { key:'nome', label:'Nome completo', type:'input', placeholder:'Ex: João Gabriel Silva' },
+    { key:'nome', label:'Nome completo', type:'input'},
     { key:'email', label:'E-mail', type:'input', placeholder:'seuemail@exemplo.com' },
     { key:'telefone', label:'Telefone / WhatsApp', type:'input', placeholder:'(61) 9xxxx-xxxx' },
-    { key:'cidade', label:'Cidade / Localização', type:'input', placeholder:'Brasília, DF' },
+    { key:'cidade', label:'Cidade / Localização', type:'input'},
     { key:'linkedin', label:'LinkedIn', type:'input', placeholder:'https://linkedin.com/in/...' },
     { key:'portfolio', label:'Portfólio / GitHub', type:'input', placeholder:'https://...' },
     { key:'curriculo', label:'Link do currículo (PDF)', type:'input', placeholder:'https://drive.google.com/...' },
