@@ -1,93 +1,132 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo de Candidaturas</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossiê de Candidaturas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="header">
-        <h1><a href="../index.html">Menu</a></h1>
-        <h1>Catálogo de Candidaturas</h1>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Processo seletivo · registro pessoal</div>
+    <h1>Dossiê de Candidaturas</h1>
+    <p class="sub">Acompanhe cada empresa que você aplicou, avance a etapa conforme a resposta chega e arquive o processo quando fechar — positivo ou não.</p>
+
+    <div class="stats">
+      <div class="stat ativas">
+        <div class="num" id="stat-ativas">0</div>
+        <div class="label">Em andamento</div>
+      </div>
+      <div class="stat aprovadas">
+        <div class="num" id="stat-aprovadas">0</div>
+        <div class="label">Aprovadas</div>
+      </div>
+      <div class="stat taxa">
+        <div class="num" id="stat-taxa">—</div>
+        <div class="label">Taxa de aprovação</div>
+      </div>
     </div>
-  
-    <div class="container">
-      <!-- Formulário para adicionar nova vaga -->
-      <div class="tool-box">
-        <form id="jobForm" class="tool-link">
-          <div class="tool-title">Adicionar Nova Candidatura</div>
-          <div class="tool-description">
-            Preencha os campos abaixo para registrar uma nova candidatura.
+  </header>
+
+  <div class="quicklinks">
+    <p class="section-label">Buscar vagas</p>
+    <div class="chips" id="chips"></div>
+    <div class="add-link-panel" id="add-link-panel">
+      <div class="add-link-row">
+        <div class="field">
+          <label for="link-nome">Nome do site</label>
+          <input id="link-nome" type="text" placeholder="Ex: Vagas">
+        </div>
+        <div class="field">
+          <label for="link-url">URL</label>
+          <input id="link-url" type="text" placeholder="https://...">
+        </div>
+        <button class="btn-secondary" id="link-cancel" type="button">Cancelar</button>
+        <button class="btn-primary" id="link-save" type="button">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="main-col">
+      <div class="controls">
+        <div class="tabs">
+          <button class="tab active" data-filter="todas">Todas</button>
+          <button class="tab" data-filter="ativa">Em andamento</button>
+          <button class="tab" data-filter="aprovada">Aprovadas</button>
+        </div>
+        <button class="btn-new" id="toggle-form">+ Nova candidatura</button>
+      </div>
+
+      <div class="form-panel" id="form-panel">
+        <p class="form-title">Registrar nova candidatura</p>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="f-empresa">Empresa *</label>
+            <input id="f-empresa" type="text" placeholder="Ex: Empresa X">
           </div>
-  
-          <label for="jobTitle">Nome da Vaga:</label>
-          <input type="text" id="jobTitle" name="jobTitle" required>
-  
-          <label for="company">Empresa:</label>
-          <input type="text" id="company" name="company" required>
-  
-          <label for="link">Link da Vaga:</label>
-          <input type="url" id="link" name="link" required>
-  
-          <label for="date">Data da Candidatura:</label>
-          <input type="date" id="date" name="date" required>
-  
-          <button type="submit">Adicionar</button>
-        </form>
-      </div>
-  
-      <!-- Botões de exportar e importar -->
-      <div class="tool-box ">
-        <div class="tool-title">Exportar/Importar Dados</div>
-        <div class="tool-description">
-          Exporte suas candidaturas como JSON ou importe um arquivo JSON.
+          <div class="field">
+            <label for="f-cargo">Cargo / Vaga</label>
+            <input id="f-cargo" type="text" placeholder="Ex: Desenvolvedor Front-end">
+          </div>
+          <div class="field">
+            <label for="f-data">Data da candidatura</label>
+            <input id="f-data" type="date">
+          </div>
+          <div class="field full">
+            <label for="f-link">Link da vaga (opcional)</label>
+            <input id="f-link" type="text" placeholder="https://...">
+          </div>
+          <div class="field full">
+            <label for="f-notas">Notas</label>
+            <textarea id="f-notas" placeholder="Contato, valor proposto, observações..."></textarea>
+          </div>
         </div>
-        <button id="exportBtn">Exportar para JSON</button>
-        <label for="importFile" class="import-label">Importar JSON
-          <input type="file" id="importFile" accept=".json" style="display: none;">
-        </label>
-      </div>
-
-      <!-- Campo para anotar links de vagas para candidatar -->
-      <div class="tool-box vagas-salvas">
-        <div class="tool-title">Vagas para Candidatar</div>
-        <div class="tool-description">
-          Adicione links de vagas que você planeja se candidatar.
+        <div class="form-actions">
+          <button class="btn-secondary" id="cancel-form">Cancelar</button>
+          <button class="btn-primary" id="save-form">Salvar candidatura</button>
         </div>
-         <!-- Campo para inserir link -->
-        <input type="url" id="novoLink" placeholder="https://exemplo.com/vaga"  />
-
-        <!-- Botão para salvar -->
-        <button id="salvarLinkBtn">Salvar Link</button>
-
-        <!-- Container para mostrar os cards -->
-        <div id="cardsContainer" class="cards-container"></div>
       </div>
 
-  
-      <!-- Tabela de vagas cadastradas -->
-      <div class="tool-box wide-box">
-        <div class="tool-title">Vagas Cadastradas</div>
-        <table id="jobTable">
-          <thead>
-            <tr>
-              <th>Nome da Vaga</th>
-              <th>Empresa</th>
-              <th>Link</th>
-              <th>Data da Candidatura</th>
-              <th>Ações</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
+      <div id="grid"></div>
+      <div class="empty" id="empty-state" style="display:none;">
+        <div class="icon">🗂️</div>
+        <h3>Nenhuma candidatura por aqui</h3>
+        <p>Adicione a primeira empresa que você aplicou para começar a acompanhar.</p>
       </div>
     </div>
-  
-    <div class="footer">
-      <p>Desenvolvido por você 😊</p>
+
+    <aside class="sidebar">
+      <div class="vault">
+        <div class="vault-header">
+          <p class="vault-title">Dados para candidatura</p>
+          <span class="vault-saved">salvo automaticamente</span>
+        </div>
+        <p class="vault-sub">Preencha uma vez e use o botão de copiar em cada campo na hora de aplicar.</p>
+        <div id="vault-fields"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <p class="title" id="modal-title">Confirmar</p>
+    <p class="body" id="modal-body">Tem certeza?</p>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="modal-cancel">Cancelar</button>
+      <button class="btn-primary" id="modal-confirm" style="background:var(--negative); color:#1a0806;">Confirmar</button>
     </div>
-  
-    <script src="script.js"></script>
-  </body>
-  </html>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copiado!</div>
+
+<script src="script.js"></script>
+</body>
+</html>
