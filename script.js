@@ -4,6 +4,7 @@
   const REJECTED_KEY = 'dossie-candidaturas-rejeitadas-count-v1';
   const LINKS_KEY = 'dossie-links-v1';
   const VAULT_KEY = 'dossie-perfil-v1';
+  const FIELDS_KEY = 'dossie-perfil-campos-v1';
   const STAGES = ['Enviada','Em análise','Entrevista','Teste técnico','Proposta'];
 
   const DEFAULT_LINKS = [
@@ -344,19 +345,27 @@
   function renderVault(){
     vaultFieldsEl.innerHTML = '';
     VAULT_FIELDS.forEach(f=>{
+
+    vaultFieldsEl.appendChild(renderDivider(0));
+
+    vaultFields.forEach((f, idx)=>{
       const wrap = document.createElement('div');
       wrap.className = 'vault-field';
-      const value = vault[f.key] || '';
       const control = f.type === 'textarea'
         ? `<textarea data-key="${f.key}" placeholder="${escapeHtml(f.placeholder)}">${escapeHtml(value)}</textarea>`
-        : `<input data-key="${f.key}" type="text" placeholder="${escapeHtml(f.placeholder)}" value="${escapeHtml(value)}">`;
+        ? `<textarea data-key="${f.id}" placeholder="${escapeHtml(f.placeholder || '')}">${escapeHtml(value)}</textarea>`
+        : `<input data-key="${f.id}" type="text" placeholder="${escapeHtml(f.placeholder || '')}" value="${escapeHtml(value)}">`;
       wrap.innerHTML = `
-        <label>${f.label}</label>
+        <div class="vault-field-label">
+          <label>${escapeHtml(f.label)}</label>
+          <button class="field-x" type="button" data-remove="${f.id}" title="Remover campo">✕</button>
+        </div>
         <div class="vault-input-row">
           ${control}
-          <button class="copy-btn" type="button" data-copy="${f.key}" title="Copiar">⧉</button>
+          <button class="copy-btn" type="button" data-copy="${f.id}" title="Copiar">⧉</button>
         </div>`;
       vaultFieldsEl.appendChild(wrap);
+      vaultFieldsEl.appendChild(renderDivider(idx + 1));
     });
 
     vaultFieldsEl.querySelectorAll('input,textarea').forEach(inp=>{
@@ -378,6 +387,87 @@
         }).catch(()=> showToast('Não foi possível copiar'));
       });
     });
+
+    vaultFieldsEl.querySelectorAll('.field-x').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.dataset.remove;
+        const field = vaultFields.find(f=>f.id === id);
+        if(!field) return;
+        openModal('Remover campo?', `"${field.label}" e o valor salvo nele serão removidos do painel.`, ()=>{
+          vaultFields = vaultFields.filter(f=>f.id !== id);
+          delete vault[id];
+          save(FIELDS_KEY, vaultFields);
+          save(VAULT_KEY, vault);
+          renderVault();
+        });
+      });
+    });
+  }
+
+  function renderDivider(position){
+    const div = document.createElement('div');
+    div.className = 'field-divider';
+    const isOpen = openAddSlot === position;
+    div.innerHTML = `
+      <button class="field-add-btn" type="button" title="Adicionar campo">+</button>
+      <div class="field-add-form ${isOpen ? 'open' : ''}">
+        <input type="text" class="new-field-label" placeholder="Nome da informação (ex: Idiomas)">
+        <div class="field-type-toggle">
+          <button type="button" class="type-opt active" data-type="input">Texto curto</button>
+          <button type="button" class="type-opt" data-type="textarea">Texto longo</button>
+        </div>
+        <div class="field-add-actions">
+          <button type="button" class="btn-secondary field-add-cancel">Cancelar</button>
+          <button type="button" class="btn-primary field-add-confirm">Adicionar</button>
+        </div>
+      </div>`;
+
+    const form = div.querySelector('.field-add-form');
+    let chosenType = 'input';
+
+    div.querySelector('.field-add-btn').addEventListener('click', ()=>{
+      openAddSlot = (openAddSlot === position) ? null : position;
+      renderVault();
+      if(openAddSlot === position){
+        const newDivider = vaultFieldsEl.children[position * 2];
+        const input = newDivider ? newDivider.querySelector('.new-field-label') : null;
+        if(input) input.focus();
+      }
+    });
+
+    form.querySelectorAll('.type-opt').forEach(opt=>{
+      opt.addEventListener('click', ()=>{
+        form.querySelectorAll('.type-opt').forEach(o=>o.classList.remove('active'));
+        opt.classList.add('active');
+        chosenType = opt.dataset.type;
+      });
+    });
+
+    form.querySelector('.field-add-cancel').addEventListener('click', ()=>{
+      openAddSlot = null;
+      renderVault();
+    });
+
+    form.querySelector('.field-add-confirm').addEventListener('click', ()=>{
+      const labelInput = form.querySelector('.new-field-label');
+      const label = labelInput.value.trim();
+      if(!label){
+        labelInput.style.borderColor = 'var(--negative)';
+        return;
+      }
+      const newField = {
+        id: 'custom-' + Date.now().toString(36),
+        label,
+        type: chosenType,
+        placeholder: ''
+      };
+      vaultFields.splice(position, 0, newField);
+      save(FIELDS_KEY, vaultFields);
+      openAddSlot = null;
+      renderVault();
+    });
+
+    return div;
   }
 
   const modalOverlay = document.getElementById('modal-overlay');
