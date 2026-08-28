@@ -32,6 +32,9 @@
   let links = load(LINKS_KEY, null);
   if(!links){ links = DEFAULT_LINKS.slice(); save(LINKS_KEY, links); }
   let vault = load(VAULT_KEY, {});
+  let vaultFields = load(FIELDS_KEY, null);
+  if(!vaultFields){ vaultFields = VAULT_FIELDS.slice(); save(FIELDS_KEY, vaultFields); }
+  let openAddSlot = null;
 
   let filter = 'todas';
   let confirmCallback = null;
@@ -344,15 +347,14 @@
 
   function renderVault(){
     vaultFieldsEl.innerHTML = '';
-    VAULT_FIELDS.forEach(f=>{
 
     vaultFieldsEl.appendChild(renderDivider(0));
 
     vaultFields.forEach((f, idx)=>{
       const wrap = document.createElement('div');
       wrap.className = 'vault-field';
+      const value = vault[f.id] || '';
       const control = f.type === 'textarea'
-        ? `<textarea data-key="${f.key}" placeholder="${escapeHtml(f.placeholder)}">${escapeHtml(value)}</textarea>`
         ? `<textarea data-key="${f.id}" placeholder="${escapeHtml(f.placeholder || '')}">${escapeHtml(value)}</textarea>`
         : `<input data-key="${f.id}" type="text" placeholder="${escapeHtml(f.placeholder || '')}" value="${escapeHtml(value)}">`;
       wrap.innerHTML = `
